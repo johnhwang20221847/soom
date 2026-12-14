@@ -1,0 +1,5 @@
+# 웹에 올리지 않는 것 (만드는 도구·설명)
+tools/
+README.md
+.DS_Store
+*.sb-*
