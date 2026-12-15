@@ -101,16 +101,13 @@ h3{font-size:20px;line-height:1.5;font-weight:600;letter-spacing:-.02em}
 .rings i{--d:46%;opacity:0;background:radial-gradient(circle closest-side,transparent 62%,rgba(245,140,126,.42) 80%,rgba(239,163,191,.18) 91%,transparent 100%);animation:ring 3.333s cubic-bezier(.2,.6,.3,1) infinite}
 .rings i:nth-child(2){animation-delay:.833s}.rings i:nth-child(3){animation-delay:1.667s}.rings i:nth-child(4){animation-delay:2.5s}
 @keyframes ring{from{opacity:.9;transform:translate(-50%,-50%) scale(.5)}to{opacity:0;transform:translate(-50%,-50%) scale(2.5)}}
-.stat{display:flex;align-items:flex-end;gap:22px;margin-top:clamp(40px,4vw,60px);padding-top:28px;border-top:1px solid var(--line);flex-wrap:wrap}
-.stat b{font-weight:200;font-size:clamp(68px,6.6vw,108px);line-height:.86;letter-spacing:-.045em}
-.stat span{padding-bottom:4px;font-size:16px;line-height:1.6;color:var(--t2)}
 
 /* ── 근거 ── */
 .proof{padding-top:clamp(72px,8vw,120px)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(36px,4vw,64px);margin-top:clamp(48px,6vw,80px)}
+.cols{width:min(100%,376px);margin-inline:auto}
 .cols article{padding-top:28px;border-top:1px solid var(--ink)}
 .cols h3{margin-bottom:12px}
-.cols p{color:var(--t1);font-size:16.5px}
+.cols p{color:var(--t1);font-size:16.5px;text-wrap:pretty}
 .cols .src{margin-top:16px}
 
 /* ── 측정: 센서 · 키트 ── */
@@ -118,26 +115,10 @@ h3{font-size:20px;line-height:1.5;font-weight:600;letter-spacing:-.02em}
 .kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(36px,5vw,80px);align-items:center;margin-top:clamp(80px,9vw,140px)}
 .ph{border-radius:clamp(18px,2vw,28px);overflow:hidden}
 .ph.black{background:#000}
-.ph.grey{background:#D0CFCD}
 .ph img{width:100%}
 .stack>*+*{margin-top:clamp(36px,4vw,56px)}
 .stack h3{margin-bottom:10px}
 .stack .body{font-size:16.5px}
-.kit.pair{align-items:stretch}
-.kit.pair .ph{display:grid;place-items:center}
-.dk{position:relative;width:100%}
-.tag{position:absolute;left:var(--x);top:var(--y);width:0;height:0}
-.tag::before{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(17,19,24,.85)}
-.tag span{position:absolute;white-space:nowrap;font-size:14px;line-height:1;font-weight:600;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 4px 16px rgba(17,19,24,.12)}
-.tag.r span{left:16px;top:-15px}.tag.l span{right:16px;top:-15px}.tag.t span{left:50%;bottom:16px;transform:translateX(-50%)}.tag.b span{left:50%;top:16px;transform:translateX(-50%)}
-.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:clamp(80px,9vw,130px)}
-.flow li{position:relative;padding:0 24px 24px 0}
-.flow li::before{content:"";display:block;width:14px;height:14px;border-radius:50%;margin-bottom:20px;background:linear-gradient(135deg,var(--amber),var(--rose))}
-.flow li::after{content:"";position:absolute;left:26px;right:14px;top:6.5px;height:1px;background:linear-gradient(90deg,var(--rose),rgba(239,163,191,.15))}
-.flow li:last-child::after{display:none}
-.flow b{display:block;font-size:18px;font-weight:600;letter-spacing:-.02em}
-.flow span{display:block;margin-top:6px;font-size:15px;line-height:1.65;color:var(--t2)}
-.flow code{font:500 14px/1 ui-monospace,Menlo,monospace;color:var(--ink);background:#F3F1F5;padding:3px 6px;border-radius:6px;white-space:nowrap}
 
 /* ── 숨 규칙 (빛 인형) ── */
 .rule{overflow:hidden}
@@ -212,12 +193,8 @@ figcaption b{display:block;margin-bottom:2px;font-size:18px;font-weight:600;colo
 .use{overflow:hidden}
 .use::after{content:"";position:absolute;left:50%;bottom:-30%;width:110vw;height:70%;transform:translateX(-50%);pointer-events:none;
   background:radial-gradient(50% 55% at 50% 70%,rgba(239,163,191,.2),rgba(195,166,222,.12) 50%,rgba(195,166,222,0) 100%)}
-.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,5vw,80px);margin-top:clamp(48px,5vw,72px)}
-.duo h3{margin-bottom:10px}
-.fields{position:relative;z-index:1;margin-top:clamp(64px,7vw,104px)}
-.fields li{display:flex;align-items:baseline;gap:22px;padding:26px 0;border-top:1px solid var(--line);font-weight:300;font-size:clamp(22px,1.9vw,30px);line-height:1.45;letter-spacing:-.02em}
-.fields li:last-child{border-bottom:1px solid var(--line)}
-.fields li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;transform:translateY(-.15em);background:linear-gradient(135deg,var(--amber),var(--rose))}
+.use .wrap{position:relative;z-index:1}
+.use .body{text-wrap:balance}
 
 /* 스크롤에 붙는 아주 작은 움직임 (글은 처음부터 다 보임) */
 @media (prefers-reduced-motion:no-preference){
@@ -263,8 +240,7 @@ figcaption b{display:block;margin-bottom:2px;font-size:18px;font-weight:600;colo
   <div class="wrap split">
     <div>
       <h2 class="say">숨 인형은 혼자 있는 밤이 무서운 아이들을 위해 만들어졌어요</h2>
-      <p class="body">어린 아이는 어둠을 무서워하고, 부모가 방을 나가면 불안해합니다. 그래서 혼자 남은 아이 곁에 숨 쉬는 인형을 두었습니다.</p>
-      <div class="stat"><b>73.3%</b><span>밤에 두려움을 느끼는 4~12세 아이<span class="src">Muris 외, 2001</span></span></div>
+      <p class="body">어린 아이는 어둠을 무서워하고, 부모가 방을 나가면 불안해합니다.</p>
     </div>
     <figure class="art">
       <div class="fx halo" style="--x:50%;--y:56%" aria-hidden="true"><i></i><i></i></div>
@@ -288,22 +264,11 @@ figcaption b{display:block;margin-bottom:2px;font-size:18px;font-weight:600;colo
 
 <section id="proof" class="band proof" data-tone="light" data-nav="why">
   <div class="wrap">
-    <h2 class="say s">숨 쉬는 움직임과 심박은 ‘곁에 있음’을 전해요</h2>
     <div class="cols">
-      <article>
-        <h3>숨 쉬는 로봇을 안으면 차분해져요</h3>
-        <p>몸 전체가 부풀고 줄어드는 움직임은 로봇을 살아 있는 존재로 느끼게 합니다. 숨 쉬는 로봇을 안고 쓰다듬으면 숨 쉬지 않는 로봇보다 심박·호흡이 낮아지고 더 차분해졌습니다.</p>
-        <span class="src">Sefidgar 외, 2015</span>
-      </article>
       <article>
         <h3>심박은 그 사람만의 리듬이에요</h3>
         <p>심박은 사람이 살아 있는 동안 저절로 이어지는 그 사람만의 리듬이라 ‘곁에 있음’ 자체를 전합니다. 상대의 심박을 듣는 것만으로도 눈맞춤이나 가까운 거리처럼 친밀함을 느낍니다.</p>
         <span class="src">Janssen 외, 2010</span>
-      </article>
-      <article>
-        <h3>교감하면 심장 리듬이 맞춰져요</h3>
-        <p>엄마와 아기는 교감하는 순간 심장 리듬이 서로 맞춰집니다. 숨 인형은 이 맞춰지는 리듬을 떨어져 있는 부모와 아이 사이로 옮겨 옵니다.</p>
-        <span class="src">Feldman 외, 2011</span>
       </article>
     </div>
   </div>
@@ -314,7 +279,6 @@ figcaption b{display:block;margin-bottom:2px;font-size:18px;font-weight:600;colo
     <div class="split">
       <div>
         <h2 class="say">센서 위에 손가락을 올리면 측정된 신호를 인형에 전달해요</h2>
-        <p class="body">부모 역할의 감상자가 측정대 앞에 앉아 검지 손끝을 1분 정도 센서에 올려 둡니다. 실제로는 다른 방에 있는 부모가 이렇게 손끝으로 심박을 보내요.</p>
       </div>
       <figure class="art">
         <img src="img/art_s3.webp" alt="손끝이 빛나는 손" loading="lazy">
@@ -338,26 +302,6 @@ figcaption b{display:block;margin-bottom:2px;font-size:18px;font-weight:600;colo
         </div>
       </div>
     </div>
-
-    <div class="kit pair">
-      <figure class="ph grey"><div class="dk">
-        <img src="img/dock_section.jpg" width="1600" height="880" alt="측정대 가운데를 자른 그림: 검지가 터널 끝까지 들어가 센서 위에 놓임" loading="lazy">
-        <span class="tag r" style="--x:17%;--y:47%"><span>검지</span></span>
-        <span class="tag t" style="--x:58%;--y:22.5%"><span>덮개</span></span>
-        <span class="tag r" style="--x:69.2%;--y:36%"><span>멈춤턱</span></span>
-        <span class="tag r" style="--x:73%;--y:61%"><span>PPG 센서</span></span>
-        <span class="tag b" style="--x:61%;--y:72%"><span>스펀지</span></span>
-      </div></figure>
-      <figure class="ph grey"><img src="img/dock_hand.jpg" width="1600" height="1067" alt="손 받침 위에 손을 올리고 검지를 터널에 넣은 측정대" loading="lazy"></figure>
-    </div>
-
-    <ol class="flow" aria-label="심박이 인형에 닿기까지">
-      <li><b>손끝</b><span>검지를 측정대 터널에 끝까지 넣어요</span></li>
-      <li><b>PPG 광센서</b><span>혈류 변화를 빛으로 읽어 맥파로</span></li>
-      <li><b>심박 측정 키트</b><span>Arduino Uno 호환 · 초당 100개를 USB로</span></li>
-      <li><b>노트북 심박 서버</b><span>0.5초마다 맥 판정과 BPM 계산</span></li>
-      <li><b>숨 인형</b><span>판정 한 줄 <code>J,ok,72.4,0.86</code>을 받아 숨으로</span></li>
-    </ol>
   </div>
 </section>
 
@@ -497,15 +441,7 @@ figcaption b{display:block;margin-bottom:2px;font-size:18px;font-weight:600;colo
 <section id="use" class="band use" data-tone="light" data-nav="future">
   <div class="wrap">
     <h2 class="say">아이에게는 안정감을, 부모에게는 곁에 있을 방법을 줘요</h2>
-    <div class="duo">
-      <div><h3>아이</h3><p class="body">어두운 방에 혼자 있어도, 부모의 심박에 맞춰 부풀고 빛나는 인형 곁에서 부모가 옆에 있는 듯한 안정감을 느낄 것으로 기대합니다.</p></div>
-      <div><h3>부모</h3><p class="body">손끝을 측정대에 올리는 것만으로, 자신의 존재를 아이에게 말없이, 간접적으로 전할 수 있습니다.</p></div>
-    </div>
-    <ul class="fields" aria-label="쓰일 곳">
-      <li>맞벌이·야간 근무·출장으로 아이와 떨어져 지내는 가정의 잠자리</li>
-      <li>입원 중이거나 분리불안을 겪는 아이의 정서 안정</li>
-      <li>멀리 떨어져 지내는 가족·연인 사이의 원격 교감 기기</li>
-    </ul>
+    <p class="body">부모의 심박에 맞춰 부풀고 빛나는 인형 곁에서 부모가 옆에 있는 듯한 안정감을 느낄 수 있습니다.</p>
   </div>
 </section>
 
