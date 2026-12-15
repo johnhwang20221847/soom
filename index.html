@@ -25,8 +25,11 @@
   2026-12-15 배치·스크롤 등장 방식을 토스 회사 소개 페이지(toss.im/company)처럼 바꿈:
     흰 바탕 · 굵은 제목 · 점 붙은 작은 구역 이름 · 그어지는 가는 선 · 둥근 사진 카드,
     글은 줄마다(첫 화면 제목은 낱말마다) 흐림이 걷히며 떠오르고, 카드는 120px 아래에서 차례로 올라옴,
-    포스터 그림은 화면 폭 가득 스크롤보다 느리게(시차), '실제 인형'은 가운데 큰 글이 멈춘 채 사진 카드가 그 위로 지나감,
+    '실제 인형'은 가운데 큰 글이 멈춘 채 사진 카드가 그 위로 지나감,
     부품 목록은 왼쪽 사진이 멈춰 있고 오른쪽에 번호 붙은 줄, 위 메뉴는 내리면 숨고 올리면 나타남.
+  2026-12-15 사용자 지시: 포스터 그림(빛나는 인형을 끌어안은 사람)은 따로 된 구역 대신 첫 화면에 — 이전 판처럼
+    '숨/인형' 제목·부제와 함께 화면 가득, 인형 빛만 숨 쉼(12 숨빛 루프 시간표). 소개는 그림 바로 아래에 이어짐.
+    Janssen 근거 글은 가운데 따로 두지 않고 아이디어 구역(부모의 심장박동…) 오른쪽 글 아래에 이어 붙임.
 -->
 <style>
 :root{
@@ -51,8 +54,6 @@ button{font:inherit;color:inherit}
 .sec{position:relative;padding:0 var(--gut) var(--space)}
 
 /* ── 글: 굵고 촘촘한 제목 · 회색 본문 ── */
-.h-d{font-size:clamp(84px,8.8vw,128px);font-weight:700;line-height:1.05;letter-spacing:-.04em}
-.lead{font-size:clamp(28px,2.8vw,40px);font-weight:700;line-height:1.4;letter-spacing:-.025em}
 .h-xl{font-size:clamp(44px,4.4vw,68px);font-weight:700;line-height:1.32;letter-spacing:-.035em;text-wrap:balance}
 .h-l{font-size:clamp(30px,2.6vw,38px);font-weight:700;line-height:1.45;letter-spacing:-.03em;text-wrap:balance}
 .h-m{font-size:clamp(24px,1.95vw,28px);font-weight:700;line-height:1.5;letter-spacing:-.025em;text-wrap:balance}
@@ -69,8 +70,11 @@ h3{font-size:20px;line-height:1.5;font-weight:700;letter-spacing:-.02em}
 /* ── 위 메뉴: 맨 위에선 투명, 내리면 숨고 올리면 나타남 ── */
 #nav{position:fixed;top:0;left:0;right:0;height:64px;z-index:40;display:flex;align-items:center;padding:0 var(--gut);color:var(--ink);
   background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.6) blur(20px);backdrop-filter:saturate(1.6) blur(20px);box-shadow:0 1px 0 var(--hair);
-  transition:transform .55s var(--ease),background-color .4s,box-shadow .4s}
-#nav.top{background:rgba(255,255,255,0);box-shadow:0 1px 0 rgba(3,31,63,0);-webkit-backdrop-filter:none;backdrop-filter:none}
+  transition:transform .55s var(--ease),background-color .4s,box-shadow .4s,color .4s}
+#nav.top{background:rgba(255,255,255,0);box-shadow:0 1px 0 rgba(3,31,63,0);-webkit-backdrop-filter:none;backdrop-filter:none;color:#fff}
+#nav.top .brand,#nav.top .links a{text-shadow:0 1px 14px rgba(36,40,80,.28)}
+#nav.top .links a{color:rgba(255,255,255,.82)}
+#nav.top .links a:hover,#nav.top .links a.on{color:#fff}
 #nav.away:not(:focus-within){transform:translateY(-100%)}
 .brand{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:-.02em}
 .brand img{width:28px;height:28px}
@@ -79,24 +83,25 @@ h3{font-size:20px;line-height:1.5;font-weight:700;letter-spacing:-.02em}
 .links a:hover,.links a.on{color:var(--ink)}
 .links a.on::after{content:"";position:absolute;left:0;right:0;bottom:14px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--rose),var(--orange))}
 
-/* ── 첫 화면: 큰 글 + 숨 쉬는 파스텔 빛 ── */
-.hero{position:relative;padding:clamp(200px,30vh,300px) var(--gut) clamp(80px,7vw,104px);overflow:hidden;isolation:isolate}
-.glow{position:absolute;left:50%;top:-42%;width:min(1700px,125vw);height:110%;z-index:-1;pointer-events:none;transform:translateX(-50%);
-  background:radial-gradient(50% 50% at 50% 50%,rgba(253,190,126,.5),rgba(239,163,191,.32) 40%,rgba(195,166,222,.16) 66%,rgba(195,166,222,0) 100%);
-  animation:gbreath 5.1s ease-in-out infinite}
-@keyframes gbreath{0%,78%,100%{opacity:.7;transform:translateX(-50%) scale(1)}29%,37%{opacity:1;transform:translateX(-50%) scale(1.06)}}
-.hero .lead{margin-top:20px}
+/* ── 첫 화면: 숨 쉬는 포스터 그림 + '숨/인형' (이전 판과 같은 제목) ── */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;background:#7E8AB0;color:#fff}
+.hero .pin{position:absolute;inset:0;will-change:transform}
+.hero .pin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.hero .lit{will-change:opacity}
+.hero .copy{position:absolute;inset:0;z-index:1;display:flex;align-items:center;padding:0 var(--gut) 6vh}
+.hero .copy .wrap{width:100%}
+.mark{width:fit-content;font-weight:600;font-size:min(19vh,11.2vw,216px);line-height:1.06;letter-spacing:-.01em}
+.mark span{display:block;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(180deg,#fff 22%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#E8DBFF,#FFD4C2 85%);
+  background-size:100% 200%,100% 100%;background-position:0 0,0 0;
+  filter:drop-shadow(0 0 .025em rgba(255,246,242,.8)) drop-shadow(0 0 .09em rgba(255,240,236,.5)) drop-shadow(0 0 .26em rgba(255,236,232,.3))}
+.mark span+span{background-position:0 100%,0 0}
+.hero .sub{margin-top:.85em;font-size:min(3vh,1.8vw,34px);letter-spacing:.03em;text-shadow:0 0 .4em rgba(255,240,236,.5)}
 
 /* ── 소개: 가는 선 · 왼쪽 구역 이름 · 오른쪽 글 ── */
-.vision{padding-bottom:clamp(110px,10vw,150px)}
+.vision{padding-top:clamp(120px,11vw,168px)}
 .vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;padding-top:32px}
 .vgrid .body{margin-top:16px}
-
-/* ── 숨 쉬는 포스터 그림: 화면 폭 가득, 스크롤보다 느리게 ── */
-.poster{position:relative;height:clamp(560px,50vw,100vh);margin-bottom:var(--space);overflow:hidden;background:#C3C8DE}
-.poster .pin{position:absolute;inset:0;transform:scale(1.1);will-change:transform}
-.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 22%}
-.poster .lit{will-change:opacity}
 
 /* ── 왼쪽 글 · 오른쪽 둥근 그림 카드 ── */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,6vw,104px);align-items:center}
@@ -114,8 +119,8 @@ h3{font-size:20px;line-height:1.5;font-weight:700;letter-spacing:-.02em}
 .rings i:nth-child(2){animation-delay:.833s}.rings i:nth-child(3){animation-delay:1.667s}.rings i:nth-child(4){animation-delay:2.5s}
 @keyframes ring{from{opacity:.9;transform:translate(-50%,-50%) scale(.5)}to{opacity:0;transform:translate(-50%,-50%) scale(2.5)}}
 
-/* ── 근거 카드 ── */
-.quote{width:min(100%,400px);margin-inline:auto}
+/* ── 근거 글: 아이디어 구역 오른쪽 글 아래에 이어 붙음 ── */
+.quote{margin-top:clamp(40px,4vw,56px);max-width:34em}
 .quote .hair{margin-bottom:28px}
 .quote h3{margin-bottom:12px}
 .quote p{color:var(--t1);font-size:16.5px;line-height:1.75;text-wrap:pretty}
@@ -227,13 +232,17 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .js [data-fade]{opacity:0;transition:opacity 1s ease var(--d,0s)}
 .js [data-fade].in{opacity:1}
 .js .rules h3::before{opacity:0;transition:opacity .9s ease}
+.js .mark span{animation:markIn 1.5s var(--ease) both}
+.js .mark span+span{animation-delay:.14s}
+@keyframes markIn{
+  from{opacity:0;transform:translateY(56px);filter:blur(16px) drop-shadow(0 0 .025em rgba(255,246,242,.8)) drop-shadow(0 0 .09em rgba(255,240,236,.5)) drop-shadow(0 0 .26em rgba(255,236,232,.3))}
+  to{opacity:1;transform:none;filter:blur(0) drop-shadow(0 0 .025em rgba(255,246,242,.8)) drop-shadow(0 0 .09em rgba(255,240,236,.5)) drop-shadow(0 0 .26em rgba(255,236,232,.3))}}
 .js .rules h3.in::before{opacity:1}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .glow,.halo i,.rings i{animation:none!important}
+  .halo i,.rings i{animation:none!important}
   .rings i{opacity:.4}
-  .poster .pin{transform:none}
 }
 </style>
 <script>
@@ -254,11 +263,17 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 </header>
 
 <main>
+<!-- 첫 화면: 12 숨빛 루프와 같은 그림·같은 숨 시간표 (들숨 1.5 · 머묾 0.4 · 날숨 2.1 · 쉼 1.1초) -->
 <section id="hero" class="hero">
-  <div class="glow" aria-hidden="true"></div>
-  <div class="wrap">
-    <h1 class="h-d" data-words>숨 인형</h1>
-    <p class="lead" data-words style="--d:.22s">몸은 멀어도 마음은 가까이</p>
+  <div class="pin">
+    <img class="dim" src="img/hero_dim.jpg" alt="">
+    <img class="lit" src="img/hero_lit.jpg" alt="빛나는 숨 인형을 꼭 끌어안은 아이" fetchpriority="high">
+  </div>
+  <div class="copy">
+    <div class="wrap">
+      <h1 class="mark"><span>숨</span> <span>인형</span></h1>
+      <p class="sub" data-words style="--d:.5s">몸은 멀어도 마음은 가까이</p>
+    </div>
   </div>
 </section>
 
@@ -274,14 +289,6 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
     </div>
   </div>
 </section>
-
-<!-- 숨 쉬는 포스터 그림: 12 숨빛 루프와 같은 그림·같은 숨 시간표 (들숨 1.5 · 머묾 0.4 · 날숨 2.1 · 쉼 1.1초) -->
-<div id="poster" class="poster" data-nav="over">
-  <div class="pin">
-    <img class="dim" src="img/hero_dim.jpg" alt="">
-    <img class="lit" src="img/hero_lit.jpg" alt="빛나는 숨 인형을 꼭 끌어안은 아이">
-  </div>
-</div>
 
 <section id="why" class="sec" data-nav="over">
   <div class="wrap split">
@@ -305,17 +312,14 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
     <div>
       <h2 class="h-l" data-lines>부모의 심장박동을 실제 인형의 움직임에 적용하여 아이가 부모의 존재를 인형을 통해 간접적으로 느낄 수 있도록 했어요</h2>
       <p class="body" data-lines>인형이 부모의 심박에 맞춰 숨 쉬듯 부풀면, 아이는 부모 품에 안긴 듯한 안정감을 얻습니다. 부드러운 애착 인형은 부모가 없는 동안 부모와 아이를 잇는 ‘매개체’가 됩니다.</p>
+      <div class="quote">
+        <div class="hair" data-hair></div>
+        <h3 data-lines>심박은 그 사람만의 리듬이에요</h3>
+        <p data-lines>심박은 사람이 살아 있는 동안 저절로 이어지는 그 사람만의 리듬이라 ‘곁에 있음’ 자체를 전합니다. 상대의 심박을 듣는 것만으로도 눈맞춤이나 가까운 거리처럼 친밀함을 느낍니다.</p>
+        <span class="src" data-fade>Janssen 외, 2010</span>
+      </div>
     </div>
   </div>
-</section>
-
-<section id="proof" class="sec proof" data-nav="over">
-  <article class="quote">
-    <div class="hair" data-hair></div>
-    <h3 data-lines>심박은 그 사람만의 리듬이에요</h3>
-    <p data-lines>심박은 사람이 살아 있는 동안 저절로 이어지는 그 사람만의 리듬이라 ‘곁에 있음’ 자체를 전합니다. 상대의 심박을 듣는 것만으로도 눈맞춤이나 가까운 거리처럼 친밀함을 느낍니다.</p>
-    <span class="src" data-fade>Janssen 외, 2010</span>
-  </article>
 </section>
 
 <section id="sensor" class="sec sensor" data-nav="sensor">
@@ -627,14 +631,13 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
     for (const a of links) a.classList.toggle('on', a.hash === '#' + id);
   }
 
-  // ───── 포스터 그림: 1.1배로 키운 그림이 스크롤보다 느리게 움직임(시차) ─────
-  const posterEl = $('#poster'), posterPin = $('#poster .pin');
-  function paintPoster() {
+  // ───── 첫 화면 그림: 스크롤보다 조금 느리게 올라감(시차) — 그림 위에 생기는 틈은 늘 화면 밖 ─────
+  const heroEl = $('#hero'), heroPin = $('#hero .pin');
+  function paintHero() {
     if (calm) return;
-    const r = posterEl.getBoundingClientRect(), vh = innerHeight;
-    if (r.bottom < -vh || r.top > vh * 2) return;
-    const t = clamp((vh - r.top) / (vh + r.height), 0, 1);
-    posterPin.style.transform = 'translate3d(0,' + f1((t - 0.5) * r.height * 0.1) + 'px,0) scale(1.1)';
+    const r = heroEl.getBoundingClientRect();
+    if (r.bottom < -200) return;
+    heroPin.style.transform = 'translate3d(0,' + f1(clamp(-r.top, 0, r.height) * 0.18) + 'px,0)';
   }
 
   // ───── 실제 인형: 가운데 큰 글은 멈춘 채 사진 카드가 올라오면 흐려지며 작아지고, 카드 세 줄은 서로 다른 빠르기 ─────
@@ -656,21 +659,21 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
   const onScroll = () => {
     if (scrollQueued) return;
     scrollQueued = true;
-    requestAnimationFrame(() => { scrollQueued = false; paintNav(); paintPoster(); paintGroup(); });
+    requestAnimationFrame(() => { scrollQueued = false; paintNav(); paintHero(); paintGroup(); });
   };
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
-  paintNav(); paintPoster(); paintGroup();
+  paintNav(); paintHero(); paintGroup();
 
   // ───── 보이는 것만 움직임 ─────
   const ruleEl = $('#ruleStage');
   const seen = new Map();
   const visObs = new IntersectionObserver((list) => { for (const en of list) seen.set(en.target, en.isIntersecting); }, { rootMargin: '80px 0px' });
-  [posterEl, ruleEl].forEach((el) => visObs.observe(el));
+  [heroEl, ruleEl].forEach((el) => visObs.observe(el));
   const vis = (el) => !!seen.get(el);
 
-  // ───── 포스터 그림: 인형 빛만 숨 쉬듯 (12 숨빛 루프와 같은 시간표) ─────
-  const heroLit = $('#poster .lit');
+  // ───── 첫 화면 그림: 인형 빛만 숨 쉬듯 (12 숨빛 루프와 같은 시간표) ─────
+  const heroLit = $('#hero .lit');
   const inS = (u) => 0.5 * (1 - Math.cos(Math.PI * u));
   const exS = (u) => 1 - (6 * u * u - 8 * u * u * u + 3 * u * u * u * u);
   function breath09(t) {
@@ -826,7 +829,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
     const now = performance.now() / 1000, dt = clamp(now - last, 0, 0.1);
     last = now;
     clock += dt;
-    if (!calm && vis(posterEl)) heroLit.style.opacity = f3(breath09(clock));
+    if (!calm && vis(heroEl)) heroLit.style.opacity = f3(breath09(clock));
     if (ruleLive && vis(ruleEl)) {
       ruleSim.run(dt);
       const t = ruleSim.now, e = ruleSim.eng.peek(t), lt = ruleSim.eng.peekLight(t);
