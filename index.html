@@ -32,7 +32,8 @@
   2026-12-15 사용자 지시: 포스터 그림(빛나는 인형을 끌어안은 사람)은 따로 된 구역 대신 첫 화면에 — 이전 판처럼
     '숨/인형' 제목·부제와 함께 화면 가득, 인형 빛만 숨 쉼(12 숨빛 루프 시간표). 소개는 그림 바로 아래에 이어짐.
     Janssen 근거 글은 가운데 따로 두지 않고 아이디어 구역(부모의 심장박동…) 오른쪽 글 아래에 이어 붙임.
-  2026-12-15 로고·탭 아이콘 = 사용자가 보낸 SVG(img/logo.svg, 분홍 돔 + 가운데 주황 빛). PNG 두 장은 tools/make_icons.swift.
+  2026-12-15 탭 아이콘 = 사용자가 보낸 SVG(img/logo.svg, 분홍 돔 + 가운데 주황 빛). PNG 두 장은 tools/make_icons.swift.
+    위 메뉴 왼쪽에 떠 있던 로고·'숨 인형' 글자는 사용자 지시로 지움(가운데 구역 메뉴만 남김).
 -->
 <style>
 :root{
@@ -75,12 +76,10 @@ h3{font-size:20px;line-height:1.5;font-weight:700;letter-spacing:-.02em}
   background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.6) blur(20px);backdrop-filter:saturate(1.6) blur(20px);box-shadow:0 1px 0 var(--hair);
   transition:transform .55s var(--ease),background-color .4s,box-shadow .4s,color .4s}
 #nav.top{background:rgba(255,255,255,0);box-shadow:0 1px 0 rgba(3,31,63,0);-webkit-backdrop-filter:none;backdrop-filter:none;color:#fff}
-#nav.top .brand,#nav.top .links a{text-shadow:0 1px 14px rgba(36,40,80,.28)}
+#nav.top .links a{text-shadow:0 1px 14px rgba(36,40,80,.28)}
 #nav.top .links a{color:rgba(255,255,255,.82)}
 #nav.top .links a:hover,#nav.top .links a.on{color:#fff}
 #nav.away:not(:focus-within){transform:translateY(-100%)}
-.brand{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:-.02em}
-.brand img{width:28px;height:28px}
 .links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:clamp(20px,2.6vw,44px)}
 .links a{flex:none;position:relative;padding:20px 0;text-decoration:none;font-size:15px;font-weight:500;color:var(--t1);transition:color .3s}
 .links a:hover,.links a.on{color:var(--ink)}
@@ -259,7 +258,6 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 <body>
 
 <header id="nav" class="top">
-  <a class="brand" href="#hero"><img src="img/logo.svg" alt="" width="28" height="28"><span>숨 인형</span></a>
   <nav class="links" aria-label="섹션">
     <a href="#over">소개</a><a href="#sensor">측정</a><a href="#rule">숨 규칙</a><a href="#doll">실제 인형</a><a href="#future">앞으로의 모습</a>
   </nav>
