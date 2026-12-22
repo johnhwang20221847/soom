@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>숨 인형 소개</title>
-<meta name="claude:search" content="숨 인형 제품 소개 웹사이트. 부모의 심박에 맞춰 숨 쉬듯 부풀고 빛나는, 끌어안을 수 있는 로봇 인형을 만든 이유, 측정 센서와 심박 측정 키트, 숨 규칙, 실제 인형 사진과 작동 영상, 완성된 모습을 차례로 보여 줍니다. 심박 수를 바꿔 빛 인형의 숨을 보고, 잠든 아이 곁에서 인형이 깨어나 숨 쉬다 다시 잠드는 장면을 반복 영상으로 봅니다. 흰 바탕에 굵은 제목, 스크롤하면 글이 줄마다 흐림이 걷히며 떠오르고 사진·영상 카드가 차례로 올라오는 제품 랜딩 페이지입니다.">
+<meta name="claude:search" content="숨 인형 제품 소개 웹사이트. 부모의 심박에 맞춰 숨 쉬듯 부풀고 빛나는, 끌어안을 수 있는 로봇 인형을 만든 이유, 측정 센서와 심박 측정 키트, 숨 규칙, 실제 인형 사진과 작동 영상, 제작 과정(3D 조립 렌더링, 납땜부터 완성까지 작업 사진을 이어 붙인 영상), 완성된 모습을 차례로 보여 줍니다. 심박 수를 바꿔 빛 인형의 숨을 보고, 잠든 아이 곁에서 인형이 깨어나 숨 쉬다 다시 잠드는 장면을 반복 영상으로 봅니다. 흰 바탕에 굵은 제목, 스크롤하면 글이 줄마다 흐림이 걷히며 떠오르고 사진·영상 카드가 차례로 올라오는 제품 랜딩 페이지입니다.">
 <meta name="description" content="부모의 심박에 맞춰 숨 쉬듯 부풀고 빛나는, 끌어안을 수 있는 로봇 인형">
 <link rel="canonical" href="https://soom.yeonseohwang.xyz/">
 <meta property="og:type" content="website">
@@ -34,6 +34,11 @@
   2026-12-15 탭 아이콘 = 사용자가 보낸 유리 질감 로고 그림(분홍·주황·보라, 같은 날 보낸 SVG와 같은 모양)을
     투명 배경으로 자른 PNG(img/soom_32.png · 아이폰 홈 화면 img/soom_180.png) — tools/make_icons.py.
     위 메뉴 왼쪽에 떠 있던 로고·'숨 인형' 글자는 사용자 지시로 지움(가운데 구역 메뉴만 남김).
+  2026-12-22 사용자 요청으로 '제작 과정' 구역(#make): 3D 조립 렌더링 + 실제 작업 사진 영상.
+    09 로봇(지금 실제 인형) 것만 — 새 버전(16)과 털 씌운 버전은 넣지 않음. 만드는 스크립트는 tools/making/.
+    조립 렌더링의 글은 깔끔한 회백색 바탕 아래쪽에 영어·검정 한 색.
+    제작 영상은 보낸 작업 사진 16장만, 참고 게시물처럼 글자·효과 없이 0.2초마다 바로 넘어감(세로 4:5, 마지막 1초).
+    회로도·기판 그림은 같은 날 사용자 지시로 사이트에서 뺌(그림 파일은 tools/making/결과/).
 -->
 <style>
 :root{
@@ -203,6 +208,12 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .vbtn:hover{background:#E8EAED}
 .parts .hair{margin-top:56px}
 
+/* ── 제작 과정: 조립 렌더링(회백색 바탕, 글은 영상 안 아래쪽) · 작업 사진만 이어 붙인 세로 영상 ── */
+.make .head{margin-bottom:64px}
+.make .step{margin-top:clamp(112px,10vw,152px)}
+.make .clip{background:#EDEDEC}
+.make .shots{aspect-ratio:4/5;border-radius:48px}
+
 /* ── 앞으로의 모습 (잠든 아이 장면 루프 영상) ── */
 .future .head{margin-bottom:64px}
 .screen{--r:48px;aspect-ratio:16/9;background:#0F0F10}
@@ -259,7 +270,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 
 <header id="nav" class="top">
   <nav class="links" aria-label="섹션">
-    <a href="#over">소개</a><a href="#sensor">측정</a><a href="#rule">숨 규칙</a><a href="#doll">실제 인형</a><a href="#future">앞으로의 모습</a>
+    <a href="#over">소개</a><a href="#sensor">측정</a><a href="#rule">숨 규칙</a><a href="#doll">실제 인형</a><a href="#make">제작 과정</a><a href="#future">앞으로의 모습</a>
   </nav>
 </header>
 
@@ -490,6 +501,26 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
         <div data-fade><dt data-lines>WS2812B LED 33구</dt><dd data-lines>허리 빛 띠와 정수리 등이 숨을 따라 밝아져요</dd></div>
         <div data-fade><dt data-lines>5V 3A 전원</dt><dd data-lines>서보와 LED를 함께 움직이는 전원</dd></div>
       </dl>
+    </div>
+  </div>
+</section>
+
+<section id="make" class="sec make" data-nav="make">
+  <div class="wrap">
+    <div class="head">
+      <p class="label" data-fade>제작 과정</p>
+      <h2 class="h-l" data-lines>숨 인형은 부품 하나하나를 설계하고, 손으로 조립해 만들었어요</h2>
+      <p class="body" data-lines>3D 설계 파일의 부품을 밑판부터 차례로 쌓아 올린 렌더링이에요. 뚜껑을 얹고 전원을 이으면, 빛이 켜지며 첫 숨을 쉬어요.</p>
+    </div>
+    <figure class="clip wide" data-rise><video src="video/make_render.mp4" poster="video/make_render.jpg" muted loop playsinline preload="none" aria-label="밑판, 서보, 탑, 나노, 전원판, 빛 띠, 리브, 뚜껑이 차례로 내려앉고 빛이 켜지며 첫 숨을 쉬는 3D 조립 렌더링"></video></figure>
+
+    <div class="step split">
+      <div>
+        <h3 class="h-m" data-lines>납땜부터 첫 불빛까지, 작업하며 남긴 사진이에요</h3>
+        <p class="body" data-lines>전원판을 납땜하고 선을 이은 다음, 빛 띠와 리브를 조립하고 불을 켰어요. 그 순간들을 차례로 이어 붙였어요.</p>
+        <div class="filmfoot" data-fade><button class="vbtn" id="mkBtn" aria-pressed="false">영상 멈추기</button><span>조립 렌더링 27초 · 작업 사진 16장 · 소리 없음</span></div>
+      </div>
+      <figure class="clip shots" data-rise><video src="video/make_process.mp4" poster="video/make_process.jpg" muted loop playsinline preload="none" aria-label="납땜한 전원판, 나노와 배선, 빛 띠, 정수리 링과 탑, 밑판과 리브, 조립한 몸체, 불 켜진 인형, 완성된 인형을 차례로 보여 주는 작업 사진 영상"></video></figure>
     </div>
   </div>
 </section>
@@ -798,29 +829,30 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
   }
 
   // ───── 영상: 보이는 것만 재생 (움직임 줄이기 설정이면 스스로 재생하지 않고 영상 조작으로만) ─────
-  //   실제 작동 영상 4개는 '영상 멈추기' 단추를 따르고, 아이 장면 루프는 보일 때 늘 재생
-  const vids = $$('.film video'), kidVid = $('#kidVid'), vidBtn = $('#vidBtn'), vidOn = new Map();
-  let vidHeld = calm, vidObs = null;
+  //   실제 작동 영상 4개와 제작 과정 영상 2개는 저마다 '영상 멈추기' 단추를 따르고, 아이 장면 루프는 보일 때 늘 재생
+  const kidVid = $('#kidVid'), vidOn = new Map();
+  const vidSets = [['.film video', '#vidBtn'], ['.make video', '#mkBtn']].map(([v, b]) => ({ vids: $$(v), btn: $(b), held: calm }));
+  const allVids = [...vidSets.flatMap((q) => q.vids), kidVid];
+  let vidObs = null;
   const inView = (v) => { const r = v.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
   const playIf = (v, on) => {
     if (on) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
     else if (!v.paused) v.pause();
   };
   const vidSync = () => {
-    vids.forEach((v) => playIf(v, !vidHeld && (vidObs ? vidOn.get(v) : inView(v))));
+    vidSets.forEach((q) => q.vids.forEach((v) => playIf(v, !q.held && (vidObs ? vidOn.get(v) : inView(v)))));
     if (vidObs) playIf(kidVid, vidOn.get(kidVid));
   };
-  const vidLabel = () => { vidBtn.textContent = vidHeld ? '영상 재생' : '영상 멈추기'; vidBtn.setAttribute('aria-pressed', String(vidHeld)); };
-  if (calm) [...vids, kidVid].forEach((v) => { v.controls = true; });
+  const vidLabel = (q) => { q.btn.textContent = q.held ? '영상 재생' : '영상 멈추기'; q.btn.setAttribute('aria-pressed', String(q.held)); };
+  if (calm) allVids.forEach((v) => { v.controls = true; });
   else {
     vidObs = new IntersectionObserver((list) => {
       for (const en of list) vidOn.set(en.target, en.isIntersecting && en.intersectionRatio >= 0.2);
       vidSync();
     }, { threshold: [0, 0.2, 0.6] });
-    [...vids, kidVid].forEach((v) => vidObs.observe(v));
+    allVids.forEach((v) => vidObs.observe(v));
   }
-  vidBtn.addEventListener('click', () => { vidHeld = !vidHeld; vidLabel(); vidSync(); });
-  vidLabel();
+  vidSets.forEach((q) => { q.btn.addEventListener('click', () => { q.held = !q.held; vidLabel(q); vidSync(); }); vidLabel(q); });
 
   // ───── 매 프레임 ─────
   setBpm(72);
